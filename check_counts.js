@@ -1,5 +1,7 @@
-mongoose = require('mongoose')
-mongoose.connect('mongodb+srv://engrminahilrani_db_user:2VrIVUyq9sdnj2q6@nexoracluster.wa8ku2w.mongodb.net/nexora?retryWrites=true&w=majority')
+require('dotenv/config')
+const mongoose = require('mongoose')
+
+mongoose.connect(process.env.MONGO_URI)
   .then(() => {
     console.log('Connected');
     const collections = ['users', 'products', 'categories', 'coupons', 'subscribers', 'orders'];

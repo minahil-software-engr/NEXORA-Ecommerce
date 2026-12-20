@@ -1,6 +1,7 @@
+import 'dotenv/config'
 import mongoose from 'mongoose';
 
-mongoose.connect('mongodb+srv://engrminahilrani_db_user:2VrIVUyq9sdnj2q6@nexoracluster.wa8ku2w.mongodb.net/nexora?retryWrites=true&w=majority')
+mongoose.connect(process.env.MONGO_URI)
   .then(() => mongoose.connection.db.collections())
   .then(collections => {
     collections.forEach(c => {
